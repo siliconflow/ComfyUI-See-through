@@ -117,13 +117,14 @@ class KDiffusionStableDiffusionXLPipeline(StableDiffusionXLImg2ImgPipeline):
                     "zero": (DPMSolverSinglestepScheduler, {"use_karras_sigmas": True, **config_zero}),
                 },
             }
-            model_id = "frankjoshua/juggernautXL_version6Rundiffusion"
+            model_id = "/workspace/ComfyUI/models/diffusers/juggernautXL_version6Rundiffusion"
             scheduler_name = "DPMPP_2M_SDE"
             scheduler_config_name = "zero"
             scheduler_configs = schedulers[scheduler_name]
             scheduler = scheduler_configs[scheduler_config_name][0].from_pretrained(
                     model_id,
                     subfolder="scheduler",
+                    local_files_only=True,
                     **scheduler_configs[scheduler_config_name][1],
             )
 
